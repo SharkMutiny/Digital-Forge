@@ -1,0 +1,211 @@
+/* Layout: one crooked column of clashing boxes. Single loud theme on purpose. */
+:root {
+  color-scheme: light;
+  --bg: #ff00cc;
+  --bg2: #ffe600;
+  --box: #00ffd0;
+  --ink: #1b006e;
+  --bad: #d40000;
+  --ok: #39ff14;
+  --paper: #fff;
+  --display: "Rubik Mono One", Impact, sans-serif;
+  --body: "Comic Neue", "Comic Sans MS", cursive;
+}
+[hidden] {
+  display: none !important;
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+  text-shadow:
+    2px 2px 0 #000,
+    -1px -1px 0 #000;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes flash {
+  0% {
+    background: #ff00ff;
+  }
+  50% {
+    background: #b000b0;
+  }
+}
+h1 {
+  background: #ff00ff;
+}
+#submit.loose {
+  position: fixed;
+  z-index: 4;
+  transition:
+    left 0.2s,
+    top 0.2s;
+}
+.calm h1,
+.calm .blink {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  h1,
+  .blink {
+    animation: none !important;
+  }
+}
+body {
+  margin: 0;
+  background: repeating-linear-gradient(45deg, var(--bg) 0 30px, var(--bg2) 30px 60px);
+  color: var(--ink);
+  font: 700 16px var(--body);
+}
+main {
+  max-width: 560px;
+  margin: auto;
+  padding-block: 20px 160px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+h1 {
+  font:
+    700 34px/1.5 Papyrus,
+    "Papyrus Condensed",
+    fantasy;
+  color: var(--ok);
+  animation: flash 1s steps(1) infinite;
+  padding: 12px;
+  border: 6px ridge var(--bad);
+  transform: rotate(-2deg);
+  text-wrap: balance;
+}
+section {
+  background: var(--box);
+  border: 5px dashed var(--ink);
+  padding: 14px;
+  margin: 22px 0;
+  transform: rotate(1.2deg);
+}
+section:nth-of-type(even) {
+  transform: rotate(-1.5deg);
+  background: var(--bg2);
+  border-style: double;
+  border-width: 9px;
+}
+label,
+.q {
+  display: block;
+  margin-bottom: 8px;
+}
+input[type="text"],
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: 16px var(--body);
+  padding: 8px;
+  border: 3px inset var(--bg);
+  background: var(--paper);
+  color: var(--ink);
+}
+input[type="range"] {
+  width: 100%;
+  direction: rtl;
+}
+button {
+  font: 700 15px var(--body);
+  padding: 8px 14px;
+  border: 4px outset var(--paper);
+  background: var(--ok);
+  color: var(--ink);
+  cursor: crosshair;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 4px solid var(--bad);
+  outline-offset: 2px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#bar {
+  height: 22px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+}
+#fill {
+  height: 100%;
+  width: 90%;
+  background: var(--bad);
+  transition: width 0.5s;
+}
+.star {
+  background: var(--paper);
+  font-size: 22px;
+  padding: 4px 9px;
+}
+.star.on {
+  background: var(--ink);
+  color: var(--bg2);
+}
+#submit {
+  background: var(--bad);
+  color: var(--paper);
+  font-size: 20px;
+  position: relative;
+  transition: transform 0.15s;
+}
+#msg {
+  color: var(--bad);
+  background: var(--paper);
+  padding: 6px;
+  min-height: 1.4em;
+}
+#pop {
+  position: fixed;
+  inset: 0;
+  background: #1b006ecc;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 5;
+}
+#pop > div {
+  background: var(--paper);
+  border: 8px ridge var(--bg);
+  padding: 18px;
+  max-width: 340px;
+  text-align: center;
+}
+#pop .row {
+  justify-content: center;
+}
+#calm {
+  position: fixed;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 9;
+  background: var(--paper);
+  font-size: 12px;
+}
+.calm section,
+.calm h1 {
+  transform: none;
+}
+.calm #submit {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.plabel {
+  background: var(--paper);
+  padding: 6px;
+}
+#next {
+  font-size: 26px;
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Worst Feedback Form</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Rubik+Mono+One&display=swap" />
+    <link rel="stylesheet" href="chaotic-ui-ux.css" />
+  </head>
+  <body>
+    <main>
+      <h1>
+        <marquee id="mq" scrollamount="7"><span class="blink">WE VALUE UR FEEDBACK!!1</span></marquee>
+      </h1>
+      <p class="plabel">Progress (probably)</p>
+      <div id="bar"><div id="fill"></div></div>
+      <form id="f" novalidate>
+        <section>
+          <label for="name">Name (we store it backwards for security)</label><input type="text" id="name" autocomplete="off" />
+        </section>
+        <section>
+          <label for="age">Select your exact age. Slide left to get older.</label
+          ><input type="range" id="age" min="0" max="999" value="999" /><output id="ageOut">999 years old</output>
+        </section>
+        <section>
+          <span class="q">Rate us. 1 star is the BEST. Probably.</span>
+          <div class="row" id="stars"></div>
+          <p id="rateOut">No stars. Rude.</p>
+        </section>
+        <section>
+          <label for="fb">Your feedback (minimum 10 characters, the box dislikes long answers)</label><textarea id="fb" rows="5"></textarea>
+        </section>
+        <section>
+          <label><input type="checkbox" id="chk" checked /> Uncheck to not decline refusing to never skip our newsletter</label>
+        </section>
+        <section>
+          <span class="q">Prove you are human: type the word <u>potato</u>, but SHOUTING</span
+          ><input type="text" id="cap" autocomplete="off" aria-label="Captcha answer" />
+        </section>
+        <p id="msg" role="status"></p>
+        <div class="row"><button type="submit" id="submit">SUBMIT</button><button type="reset" id="next">✨ NEXT ✨</button></div>
+      </form>
+    </main>
+    <button id="calm" type="button">make it stop</button>
+    <div id="pop" hidden>
+      <div role="dialog" aria-modal="true">
+        <p id="popText"></p>
+        <div class="row" id="popBtns"></div>
+      </div>
+    </div>
+    <script src="chaoticUiUx.js"></script>
+  </body>
+</html>
