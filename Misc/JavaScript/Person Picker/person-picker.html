@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Name Picker</title>
+    <link rel="stylesheet" href="person-picker.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Name Picker</h1>
+
+      <section>
+        <form id="addForm">
+          <input id="nameInput" aria-label="Person's name" placeholder="Enter a name" maxlength="40" autocomplete="off" />
+          <button id="addButton">Add</button>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <section class="stage">
+        <div id="display" aria-hidden="true">Ready?</div>
+        <p id="announce" class="message" role="status"></p>
+        <button id="pickButton" type="button">Pick a random name</button>
+      </section>
+
+      <section>
+        <h2>In the draw (<span id="count">0</span>)</h2>
+        <ul id="nameList"></ul>
+        <p id="empty" class="empty">No names in the draw. Add someone above.</p>
+      </section>
+
+      <section>
+        <h2>Picked, in order</h2>
+        <ol id="pickedList"></ol>
+      </section>
+    </main>
+
+    <script src="personPicker.js"></script>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+:root {
+  --bg: #11132a;
+  --panel: #1c1f40;
+  --line: #343866;
+  --text: #f3f4ff;
+  --muted: #a6aad3;
+  --accent: #ffc857;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+h1 {
+  margin: 0;
+  text-align: center;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+form {
+  display: flex;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #1b1500;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.message {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stage {
+  text-align: center;
+}
+#display {
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.8rem, 7vw, 3.2rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+#display.winner {
+  color: var(--accent);
+  animation: pop 0.6s ease;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.1s,
+    background 0.1s;
+}
+li.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1500;
+  transform: scale(1.08);
+}
+li button {
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--text);
+}
+ol li {
+  padding: 8px 14px;
+  color: var(--muted);
+}
+.empty {
+  color: var(--muted);
+  margin: 0;
+}
+[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
