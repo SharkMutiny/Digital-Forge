@@ -43,15 +43,16 @@ L. Quiz Game
 L. Record Collection  
 W. Artifact Provenance Auditor
 #### Loops  
+W. Word Counter
+L. Factorial Calculator  
+L. String Repeating Function  
 W. Sentence Analyzer  
 L. Longest Word Finder  
-L. Factorial Calculator  
 L. Mutations Algorithm  
-L. Chunky Monkey Algorithm  
+L. Missing Letter Detector
 L. Profile Lookup  
 W. Space Mission Roster
-L. String Repeating Function  
-L. Missing Letter Detector
+L. Chunky Monkey Algorithm  
 #### JavaScript Fundamentals Review
 L. Largest Number Finder  
 L. First Element Finder  
